@@ -1,51 +1,152 @@
-# 📦 FastAPI CRUD com SQLite
-
-Projeto de API REST desenvolvido com **FastAPI**, **SQLAlchemy** e **SQLite**, implementando um CRUD completo para gerenciamento de itens.
-
-Este projeto foi desenvolvido como prática de backend e pode ser utilizado como base para desafios técnicos.
-
----
-
-## 🚀 Tecnologias utilizadas
-
-- Python 3.10+
-- FastAPI
-- Uvicorn
-- SQLAlchemy
-- SQLite
-- Pydantic
-
-## 📂 Estrutura do projeto
-
-crud/
-│
-├── main.py # Arquivo principal da aplicação (endpoints)
-├── database.py # Configuração da conexão com o banco
-├── models.py # Modelos das tabelas (SQLAlchemy)
-├── schemas.py # Schemas de validação (Pydantic)
-├── crud.py # Funções de acesso ao banco (camada de dados)
-├── requirements.txt # Dependências do projeto
-├── database.db # Banco de dados SQLite
-└── venv/ # Ambiente virtual (não deve ser versionado)
+GUIA PASSO A PASSO – RODAR O PROJETO FASTAPI CRUD DO ZERO
 
 
----
+1) PRÉ-REQUISITOS
 
-## 🧠 Conceitos utilizados no projeto
+Antes de começar, é necessário ter instalado na máquina:
 
-- **API REST** com FastAPI  
-- **CRUD** (Create, Read, Update, Delete)  
-- **ORM com SQLAlchemy**  
-- **Validação de dados com Pydantic**  
-- **Injeção de dependência (Depends)**  
-- **Ambiente virtual com venv**  
-- **Documentação automática com Swagger**
+- Python 3.10 ou superior
+  Verificar com:
+  python --version
 
----
+- VS Code (ou outro editor de código)
+- Terminal (PowerShell, CMD ou terminal do VS Code)
 
-## ⚙️ Ambiente e requisitos
 
-### Pré-requisitos
-Antes de rodar o projeto, você precisa ter instalado:
 
-- Python 3.10 ou superior  
+2) ABRIR O PROJETO
+
+Abra o VS Code
+Clique em: Arquivo > Abrir Pasta
+Selecione a pasta do projeto (exemplo: crud)
+
+
+
+3) ABRIR O TERMINAL NO VS CODE
+
+No VS Code:
+Terminal > Novo Terminal
+Ou use o atalho: Ctrl + `
+
+
+
+4) CRIAR O AMBIENTE VIRTUAL (venv)
+
+Dentro da pasta do projeto, execute:
+
+python -m venv venv
+
+Isso criará uma pasta chamada "venv", que contém o ambiente isolado do projeto.
+
+
+
+5) ATIVAR O AMBIENTE VIRTUAL
+
+No Windows (PowerShell):
+
+.\venv\Scripts\Activate.ps1
+
+Se funcionou corretamente, o terminal ficará assim:
+
+(venv) C:\Users\MTX\Desktop\crud>
+
+
+
+6) INSTALAR AS DEPENDÊNCIAS DO PROJETO
+
+Com o venv ativado, execute:
+
+pip install -r requirements.txt
+
+Isso instalará:
+- fastapi
+- uvicorn
+- sqlalchemy
+- pydantic
+e demais dependências do projeto.
+
+
+
+7) RODAR A APLICAÇÃO
+
+Ainda com o venv ativado, execute:
+
+uvicorn main:app --reload
+
+Se tudo estiver correto, aparecerá algo como:
+
+Uvicorn running on http://127.0.0.1:8000
+
+
+
+8) ACESSAR A APLICAÇÃO NO NAVEGADOR
+
+Abra o navegador e acesse:
+
+API rodando:
+http://127.0.0.1:8000
+
+Documentação interativa (Swagger):
+http://127.0.0.1:8000/docs
+
+
+
+9) TESTAR OS ENDPOINTS
+
+Dentro do /docs você pode:
+
+- Criar item (POST /items/)
+- Listar itens (GET /items/)
+- Buscar item por id (GET /items/{id})
+- Deletar item (DELETE /items/{id})
+
+Exemplo de JSON para criar item:
+
+{
+  "title": "Meu item",
+  "description": "Descrição do item"
+}
+
+
+
+10) BANCO DE DADOS
+
+O banco utilizado é SQLite.
+Ele fica salvo no arquivo:
+
+database.db
+
+Esse arquivo pode ser aberto com:
+- DBeaver
+- DB Browser for SQLite
+
+Dentro dele existe a tabela:
+items
+
+
+
+11) ENCERRAR A APLICAÇÃO
+
+Para parar o servidor:
+Pressione CTRL + C no terminal.
+
+
+
+12) ERROS COMUNS
+
+Erro: app não encontrado
+- Confirme que existe:
+  app = FastAPI()
+- Confirme que o arquivo se chama main.py
+
+Erro: venv não ativa
+- Confirme que a pasta venv existe
+- Confirme que o comando está sendo rodado dentro da pasta do projeto
+
+
+
+FIM DO GUIA
+
+
+Projeto desenvolvido para fins de estudo com:
+FastAPI + SQLAlchemy + SQLite + venv
